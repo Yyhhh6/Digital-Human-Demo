@@ -438,7 +438,7 @@ def _launch_demo(args, model, processor):
                 gr.Markdown("### Ovi Digital Human Output (数字人输出)")
                 ovi_status_output.render()
                 ovi_video_output.render()
-                gr.Markdown("当前初版会把用户输入交给 Qwen 理解，再把回答文本交给 Ovi。若上传了视频，会自动提取首帧作为人物参考图。")
+                gr.Markdown("当前初版会把用户输入交给 Qwen 理解，再把回答文本交给 Ovi")
 
         gr.HTML("""
             <style>
@@ -516,3 +516,5 @@ if __name__ == "__main__":
     args = _get_args()
     model, processor = _load_model_processor(args)
     _launch_demo(args, model, processor)
+
+# CUDA_VISIBLE_DEVICES=0 python3 Qwen3-Omni/web_demo.py -c Qwen3-Omni/Qwen/Qwen3-Omni-30B-A3B-Instruct --use-transformers --generate-audio --flash-attn2 --enable-ovi --ovi-cpu-offload --server-port 8902

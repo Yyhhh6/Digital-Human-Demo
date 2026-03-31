@@ -33,8 +33,8 @@ def init_mmaudio_vae(ckpt_dir, rank=0):
     return vae
 
 def init_fusion_score_model_ovi(rank: int = 0, meta_init=False):
-    video_config = "ovi/configs/model/dit/video.json"
-    audio_config = "ovi/configs/model/dit/audio.json"
+    video_config = "Ovi/ovi/configs/model/dit/video.json"
+    audio_config = "Ovi/ovi/configs/model/dit/audio.json"
     assert os.path.exists(video_config), f"{video_config} does not exist"
     assert os.path.exists(audio_config), f"{audio_config} does not exist"
 

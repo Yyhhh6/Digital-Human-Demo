@@ -3,7 +3,7 @@ ckpt_dir: ./ckpts
 output_dir: ./outputs
 sample_steps: 50
 solver_name: unipc
-model_name: "960x960_10s" # ["720x720_5s", "960x960_5s", "960x960_10s"]
+model_name: "720x720_5s" #"960x960_10s" # ["720x720_5s", "960x960_5s", "960x960_10s"]
 shift: 5.0
 sp_size: 1
 audio_guidance_scale: 3.0
@@ -18,3 +18,4 @@ video_frame_height_width: [704, 1280] # only useful if mode = t2v or t2i2v, reco
 text_prompt: example_prompts/gpt_examples_10s_i2v.csv
 slg_layer: 11
 each_example_n_times: 2
+# CUDA_VISIBLE_DEVICES=0 python3 Qwen3-Omni/web_demo.py -c Qwen3-Omni/Qwen/Qwen3-Omni-30B-A3B-Instruct --use-transformers --generate-audio --flash-attn2 --enable-ovi --ovi-cpu-offload --server-port 8902

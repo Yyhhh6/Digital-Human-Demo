@@ -16,6 +16,7 @@ from omegaconf import OmegaConf
 REPO_ROOT = Path(__file__).resolve().parent.parent
 OVI_ROOT = REPO_ROOT / "Ovi"
 DEFAULT_OVI_CONFIG = OVI_ROOT / "ovi" / "configs" / "inference" / "inference_fusion.yaml"
+DEFAULT_AVATAR_IMAGE = "/mnt/data/yyh/Digital_Human_Demo/taylor.png"
 
 
 class OviDigitalHumanRunner:
@@ -115,13 +116,13 @@ class OviDigitalHumanRunner:
         speech_text = self._normalize_speech(response_text)
         if has_reference_image:
             visual_prompt = (
-                "Animate the person or subject in the reference image as a front-facing digital human. "
-                "Preserve identity, outfit, and overall composition. Use subtle head motion, stable framing, "
-                "natural lip sync, and a conversational delivery."
+                "Animate the same woman from the reference image as a front-facing digital human assistant. "
+                "Preserve her identity, hairstyle, outfit, and overall appearance. Use subtle head motion, "
+                "stable framing, natural lip sync, and a calm conversational delivery."
             )
         else:
             visual_prompt = (
-                "A front-facing digital human in a clean studio speaks naturally to the camera. "
+                "A front-facing adult woman digital human assistant speaks naturally to the camera. "
                 "Medium close-up, stable framing, realistic facial motion, and natural lip sync."
             )
 
@@ -142,11 +143,15 @@ class OviDigitalHumanRunner:
             logging.exception("Failed to initialize Ovi.")
             return None, f"Ovi 初始化失败：{exc}"
 
-        reference_image_path = image_path
-        used_video_frame = False
-        if reference_image_path is None and video_path:
-            reference_image_path = self._extract_first_frame(video_path)
-            used_video_frame = reference_image_path is not None
+        # reference_image_path = image_path
+        # used_video_frame = False
+        # if reference_image_path is None and video_path:
+        #     reference_image_path = self._extract_first_frame(video_path)
+        #     used_video_frame = reference_image_path is not None
+        reference_image_path = str(DEFAULT_AVATAR_IMAGE) if DEFAULT_AVATAR_IMAGE else None
+        if reference_image_path is None:
+            return None, "固定女性数字人头像不存在，无法渲染 Ovi 输出。"
+
 
         prompt = self.build_prompt(
             response_text=response_text,
@@ -186,11 +191,12 @@ class OviDigitalHumanRunner:
             logging.exception("Failed to render Ovi output.")
             return None, f"Ovi 生成失败：{exc}"
 
-        if used_video_frame:
-            status = "已基于输入视频首帧和 Qwen 回答生成数字人音视频。"
-        elif reference_image_path is not None:
-            status = "已基于输入图像和 Qwen 回答生成数字人音视频。"
-        else:
-            status = "已基于 Qwen 回答生成数字人音视频。当前 Ovi 未直接使用原始音频作为条件。"
+        # if used_video_frame:
+        #     status = "已基于输入视频首帧和 Qwen 回答生成数字人音视频。"
+        # elif reference_image_path is not None:
+        #     status = "已基于输入图像和 Qwen 回答生成数字人音视频。"
+        # else:
+        #     status = "已基于 Qwen 回答生成数字人音视频。当前 Ovi 未直接使用原始音频作为条件。"
+        status = "已基于 Qwen 回答生成数字人音视频。"
 
         return str(output_path), status
